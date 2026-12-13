@@ -5,6 +5,13 @@
 この形式は [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) に基づいており、
 このプロジェクトは [セマンティック バージョニング](https://semver.org/spec/v2.0.0.html) に準拠しています。
 
+## [0.4.5] - 2026-12-13
+
+### 修正
+
+- コマンドパレット（`div.command-palette`）内の `<li>`・パレット本体・オーバーレイでの `click` イベントがキャンバスコンテナへバブルアップして選択中ノードが解除される不具合を修正。
+- コマンドパレット内の `mousedown` / `dblclick` / `wheel` / `paste`（およびオーバーレイ上の `mousedown` / `dblclick` / `wheel`）の伝播を遮断し、背後のキャンバスパン・スクロール/ズーム・誤ペーストを防止。
+
 ## [0.4.3] - 2026-12-06
 
 ### 追加

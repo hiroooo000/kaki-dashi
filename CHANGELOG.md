@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-13
+
+### Fixed
+
+- Stop click event propagation on `CommandPalette` list items (`<li>`), palette container (`div.command-palette`), and overlay so mouse clicks no longer bubble up to the canvas container and deselect the active node.
+- Isolate `mousedown`, `dblclick`, `wheel`, and `paste` events inside `CommandPalette` (and `mousedown`, `dblclick`, `wheel` on its overlay) to prevent unintended background panning, canvas scrolling/zooming, and node pasting.
+
 ## [0.4.3] - 2026-12-06
 
 ### Added
