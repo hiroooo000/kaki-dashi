@@ -146,9 +146,13 @@ export class CommandPalette {
     el.style.zIndex = '1999';
     el.style.display = 'none';
 
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
       this.close();
     });
+    el.addEventListener('mousedown', (e) => e.stopPropagation());
+    el.addEventListener('dblclick', (e) => e.stopPropagation());
+    el.addEventListener('wheel', (e) => e.stopPropagation());
 
     return el;
   }
@@ -248,6 +252,13 @@ export class CommandPalette {
 
     el.appendChild(input);
     el.appendChild(list);
+
+    // Prevent events inside the command palette from bubbling up to the canvas container
+    el.addEventListener('click', (e) => e.stopPropagation());
+    el.addEventListener('mousedown', (e) => e.stopPropagation());
+    el.addEventListener('dblclick', (e) => e.stopPropagation());
+    el.addEventListener('wheel', (e) => e.stopPropagation());
+    el.addEventListener('paste', (e) => e.stopPropagation());
 
     return el;
   }
@@ -363,7 +374,8 @@ export class CommandPalette {
         this.setSelectedIndex(index);
       });
 
-      li.addEventListener('click', () => {
+      li.addEventListener('click', (e) => {
+        e.stopPropagation();
         this.selectItem(item);
       });
 
